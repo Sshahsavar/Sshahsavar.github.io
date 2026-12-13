@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahab Shahsavar — Quantitative Analyst Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-item {
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-item.active {
+      background-color: #111827;
+      color: #ffffff;
+    }
+    .nav-item.active .nav-num {
+      color: #9ca3af;
+    }
+    .tab-btn {
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background-color: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+    .view-section {
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+    <div>
+      <div class="text-sm font-semibold tracking-tight text-gray-900">Shahab Shahsavar</div>
+      <div class="text-xs text-gray-500">Quantitative Analyst</div>
+    </div>
+    <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="p-2 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/25 z-30 hidden lg:hidden"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-gray-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+    <div class="p-6 overflow-y-auto">
+      <div class="flex items-start justify-between mb-8">
+        <div>
+          <h1 class="text-lg font-semibold tracking-tight text-gray-900">Shahab Shahsavar</h1>
+          <p class="text-xs text-gray-500 mt-0.5">Quantitative Analyst · Toronto, ON</p>
+          <span class="inline-block mt-2 text-[11px] font-medium px-2 py-0.5 rounded bg-gray-100 text-gray-700">FRM Part I Candidate</span>
+        </div>
+        <button id="close-menu-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1.5 rounded-md text-gray-500 hover:bg-gray-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2 px-2.5">Portfolio</div>
+      <nav id="sidebar-nav" class="space-y-1">
+        <button type="button" data-view="overview" class="nav-item active w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-left text-gray-700 hover:bg-gray-100">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="user" class="w-4 h-4"></i>
+            <span>Overview</span>
+          </span>
+        </button>
+
+        <div class="pt-4 pb-1 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Projects &amp; Results</div>
+
+        <button type="button" data-view="credit-risk" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-left text-gray-700 hover:bg-gray-100">
+          <span class="flex items-center gap-2.5">
+            <span class="nav-num font-mono-num text-xs text-gray-400">01</span>
+            <span>Credit Risk &amp; Stress</span>
+          </span>
+        </button>
+
+        <button type="button" data-view="var-macro" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-left text-gray-700 hover:bg-gray-100">
+          <span class="flex items-center gap-2.5">
+            <span class="nav-num font-mono-num text-xs text-gray-400">02</span>
+            <span>Macro VAR (SAS)</span>
+          </span>
+        </button>
+
+        <button type="button" data-view="copula-garch" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-left text-gray-700 hover:bg-gray-100">
+          <span class="flex items-center gap-2.5">
+            <span class="nav-num font-mono-num text-xs text-gray-400">03</span>
+            <span>Copula-GARCH Risk</span>
+          </span>
+        </button>
+
+        <button type="button" data-view="sql-analytics" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-left text-gray-700 hover:bg-gray-100">
+          <span class="flex items-center gap-2.5">
+            <span class="nav-num font-mono-num text-xs text-gray-400">04</span>
+            <span>SQL Cohort Analytics</span>
+          </span>
+        </button>
+
+        <div class="pt-4 pb-1 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Background</div>
+
+        <button type="button" data-view="experience" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-left text-gray-700 hover:bg-gray-100">
+          <span class="flex items-center gap-2.5">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+            <span>Experience &amp; Skills</span>
+          </span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Sidebar Footer Links -->
+    <div class="p-5 border-t border-gray-200 bg-gray-50/70 space-y-2.5">
+      <div class="flex items-center justify-between text-xs text-gray-600">
+        <a href="https://github.com/Sshahsavar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-gray-900 font-medium">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+        </a>
+        <a href="https://linkedin.com/in/shahab-shahsavar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-gray-900 font-medium">
+          <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+        </a>
+        <button id="copy-email-btn" type="button" class="inline-flex items-center gap-1.5 hover:text-gray-900 font-medium">
+          <i data-lucide="mail" class="w-3.5 h-3.5"></i> Email
+        </button>
+      </div>
+      <div class="text-[11px] text-gray-400 font-mono-num">shahab.shvr@gmail.com</div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 min-w-0">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-8 lg:py-12">
+
+      <!-- VIEW: OVERVIEW -->
+      <section id="view-overview" class="view-section space-y-8">
+        <div class="space-y-4">
+          <div class="text-xs font-mono-num uppercase tracking-widest text-gray-400">CV &amp; Project Results</div>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-gray-900">
+            Credit risk modeling, macro stress testing, and econometric research.
+          </h2>
+          <p class="text-base text-gray-600 leading-relaxed max-w-2xl">
+            Quantitative Analyst with an MA in Economics (A− GPA) and hands-on experience in credit risk modeling, scenario analysis, and reverse stress testing. Built a nine-quarter stress test linking VAR-based macroeconomic scenarios to monthly default probabilities and loss severity across the Lending Club dataset, and used Monte Carlo simulation to assess default clustering and reverse stress test a simulated $29.8M securitization.
+          </p>
+        </div>
+
+        <!-- Key Highlights Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Holdout PD AUC</div>
+            <div class="text-2xl font-semibold font-mono-num text-gray-900 mt-1">0.748</div>
+            <div class="text-[11px] text-gray-400 mt-1">153,491 loans</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">LGD Holdout MAE</div>
+            <div class="text-2xl font-semibold font-mono-num text-gray-900 mt-1">6.15 pp</div>
+            <div class="text-[11px] text-gray-400 mt-1">136,805 defaults</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Basel II Capital</div>
+            <div class="text-2xl font-semibold font-mono-num text-gray-900 mt-1">$6.71M</div>
+            <div class="text-[11px] text-gray-400 mt-1">+1.43% severe shock</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Copula Backtest</div>
+            <div class="text-2xl font-semibold font-mono-num text-gray-900 mt-1">23 yrs</div>
+            <div class="text-[11px] text-gray-400 mt-1">10,000 MC scenarios</div>
+          </div>
+        </div>
+
+        <!-- Project Index Cards -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-semibold text-gray-900">Select a project to inspect results</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" data-jump="credit-risk" class="group text-left bg-white border border-gray-200 hover:border-gray-900 rounded-xl p-5 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-num text-gray-400">01 · PYTHON / RISK</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400 group-hover:text-gray-900"></i>
+              </div>
+              <div class="text-base font-semibold text-gray-900 mt-2">End-to-End Credit Risk Modeling</div>
+              <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">PD scorecards, two-stage LightGBM LGD, 12-quarter macro scenarios, Basel II capital, and securitization waterfall.</p>
+            </button>
+
+            <button type="button" data-jump="var-macro" class="group text-left bg-white border border-gray-200 hover:border-gray-900 rounded-xl p-5 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-num text-gray-400">02 · SAS / ECONOMETRICS</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400 group-hover:text-gray-900"></i>
+              </div>
+              <div class="text-base font-semibold text-gray-900 mt-2">Macroeconomic Forecasting — VAR</div>
+              <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">VAR(1) in PROC VARMAX on 30 years of U.S. disposable income &amp; consumption, ADF, cointegration, and IRFs.</p>
+            </button>
+
+            <button type="button" data-jump="copula-garch" class="group text-left bg-white border border-gray-200 hover:border-gray-900 rounded-xl p-5 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-num text-gray-400">03 · QUANT / PORTFOLIO</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400 group-hover:text-gray-900"></i>
+              </div>
+              <div class="text-base font-semibold text-gray-900 mt-2">Copula-GARCH &amp; Market Regimes</div>
+              <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">EGARCH skew-t margins and 8 copulas across 2000–2023 industry portfolios with Diebold-Mariano regime tests.</p>
+            </button>
+
+            <button type="button" data-jump="sql-analytics" class="group text-left bg-white border border-gray-200 hover:border-gray-900 rounded-xl p-5 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono-num text-gray-400">04 · MYSQL / SQLITE</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400 group-hover:text-gray-900"></i>
+              </div>
+              <div class="text-base font-semibold text-gray-900 mt-2">Relational Analytics &amp; Cohorts</div>
+              <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">Multi-table joins, CTEs, window functions, and CASE WHEN tier segmentation for retention and revenue analysis.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Education Snapshot -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-gray-400">Education</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="text-sm font-semibold text-gray-900">MA in Economics — York University</div>
+              <div class="text-xs text-gray-500 mt-0.5">2025 – 2026 · GPA: A−</div>
+              <div class="text-xs text-gray-600 mt-1.5">Financial Econometrics (A), Advanced Econometrics (A), Macroeconomics (A−)</div>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-gray-900">MA in Sociology — University of Tehran</div>
+              <div class="text-xs text-gray-500 mt-0.5">Quantitative &amp; qualitative research design</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: 01 CREDIT RISK -->
+      <section id="view-credit-risk" class="view-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-200 pb-5">
+          <div>
+            <div class="text-xs font-mono-num text-gray-400">PROJECT 01 · PYTHON / RISK MODELING</div>
+            <h2 class="text-2xl font-semibold tracking-tight text-gray-900 mt-1">End-to-End Credit Risk Modeling — PD, LGD &amp; Stress Testing</h2>
+          </div>
+          <a href="https://github.com/Sshahsavar/Credit_risk_stresstesting" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 hover:border-gray-900 hover:text-gray-900 shrink-0">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i> View Code
+          </a>
+        </div>
+
+        <!-- Interactive Sub-Tabs -->
+        <div class="flex flex-wrap gap-2" id="cr-tabs">
+          <button type="button" data-cr-tab="pd-lgd" class="tab-btn active px-3.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700">PD &amp; LGD Models</button>
+          <button type="button" data-cr-tab="basel" class="tab-btn px-3.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700">Basel II Capital</button>
+          <button type="button" data-cr-tab="securitization" class="tab-btn px-3.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700">Securitization Waterfall</button>
+        </div>
+
+        <!-- Sub-panel: PD & LGD -->
+        <div id="cr-panel-pd-lgd" class="cr-panel space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+              <div class="text-xs font-medium text-gray-500">Probability of Default (PD)</div>
+              <div class="text-3xl font-semibold font-mono-num text-gray-900">0.748 <span class="text-sm font-normal text-gray-500">AUC (2017 holdout)</span></div>
+              <p class="text-xs text-gray-600 leading-relaxed pt-1">
+                Built monthly PD models in Python using <strong class="text-gray-900">153,491 Lending Club loans</strong>. Compared Weight-of-Evidence (WOE) logistic regression against LightGBM via rolling validation, and explained the selected logistic model with linear SHAP.
+              </p>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+              <div class="text-xs font-medium text-gray-500">Loss Given Default (LGD)</div>
+              <div class="text-3xl font-semibold font-mono-num text-gray-900">6.15 pp <span class="text-sm font-normal text-gray-500">Exposure-weighted MAE</span></div>
+              <p class="text-xs text-gray-600 leading-relaxed pt-1">
+                Estimated LGD with a two-stage LightGBM model across <strong class="text-gray-900">136,805 resolved defaults</strong>, achieving an exposure-weighted mean absolute error of 6.15 percentage points on the 2017 holdout set.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
+            <div class="text-sm font-semibold text-gray-900">12-Quarter Macroeconomic Scenario &amp; Copula Clustering</div>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Designed 12-quarter macroeconomic scenarios linking unemployment shocks to GDP, inflation, and interest rates. Estimated state-level labor market responses and compared portfolio default clustering under <span class="font-medium text-gray-900">Gaussian</span>, <span class="font-medium text-gray-900">Clayton</span>, and <span class="font-medium text-gray-900">Gumbel</span> copulas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sub-panel: Basel II -->
+        <div id="cr-panel-basel" class="cr-panel hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white border border-gray-200 rounded-xl p-4">
+              <div class="text-xs text-gray-500">Portfolio Exposure</div>
+              <div class="text-2xl font-semibold font-mono-num text-gray-900 mt-1">$50.63M</div>
+              <div class="text-[11px] text-gray-400 mt-0.5">Consumer loan portfolio</div>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-xl p-4">
+              <div class="text-xs text-gray-500">Severe Scenario Capital</div>
+              <div class="text-2xl font-semibold font-mono-num text-gray-900 mt-1">$6.71M</div>
+              <div class="text-[11px] text-gray-400 mt-0.5">+5 pp unemployment shock</div>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-xl p-4">
+              <div class="text-xs text-gray-500">Capital Impact</div>
+              <div class="text-2xl font-semibold font-mono-num text-emerald-700 mt-1">+$94,668</div>
+              <div class="text-[11px] text-gray-400 mt-0.5">+1.43% above baseline</div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-sm font-semibold text-gray-900">Basel II Retail Credit Capital: Baseline vs. Severe Shock</h3>
+                <p class="text-xs text-gray-500">Modeled capital ($M) on $50.63M consumer loan portfolio</p>
+              </div>
+            </div>
+            <div class="relative h-64">
+              <canvas id="baselChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-panel: Securitization -->
+        <div id="cr-panel-securitization" class="cr-panel hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white border border-gray-200 rounded-xl p-4">
+              <div class="text-xs text-gray-500">Modeled Securitization</div>
+              <div class="text-2xl font-semibold font-mono-num text-gray-900 mt-1">$4.19M</div>
+              <div class="text-[11px] text-gray-400 mt-0.5">Quarterly cash flow waterfall</div>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-xl p-4">
+              <div class="text-xs text-gray-500">Senior Shortfall Prob.</div>
+              <div class="text-2xl font-semibold font-mono-num text-rose-700 mt-1">1.50%</div>
+              <div class="text-[11px] text-gray-400 mt-0.5">Under Clayton dependence</div>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-xl p-4">
+              <div class="text-xs text-gray-500">Investment Decision</div>
+              <div class="text-lg font-semibold text-rose-700 mt-1.5">Decline at Par</div>
+              <div class="text-[11px] text-gray-400 mt-0.5">Breaches 1.00% risk limit</div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-gray-200 rounded-xl p-5">
+            <div class="mb-4">
+              <h3 class="text-sm font-semibold text-gray-900">Reverse Stress Test: Senior Tranche Shortfall vs. Risk Limit</h3>
+              <p class="text-xs text-gray-500">Baseline senior shortfall probability under Clayton copula dependence</p>
+            </div>
+            <div class="relative h-60">
+              <canvas id="securitizationChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-4 border-t border-gray-200 text-xs">
+          <button type="button" data-jump="overview" class="text-gray-500 hover:text-gray-900 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Overview</button>
+          <button type="button" data-jump="var-macro" class="text-gray-900 font-medium inline-flex items-center gap-1">Next: Macro VAR (SAS) <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </section>
+
+      <!-- VIEW: 02 MACRO VAR -->
+      <section id="view-var-macro" class="view-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-200 pb-5">
+          <div>
+            <div class="text-xs font-mono-num text-gray-400">PROJECT 02 · SAS / TIME-SERIES ECONOMETRICS</div>
+            <h2 class="text-2xl font-semibold tracking-tight text-gray-900 mt-1">Macroeconomic Forecasting — VAR (SAS)</h2>
+          </div>
+          <a href="https://github.com/Sshahsavar/Macroeconomic-Interdependence-and-Dynamic-Forecasting" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 hover:border-gray-900 hover:text-gray-900 shrink-0">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i> View Code
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Specification</div>
+            <div class="text-2xl font-semibold font-mono-num text-gray-900 mt-1">VAR(1)</div>
+            <div class="text-[11px] text-gray-400 mt-0.5">SAS PROC VARMAX</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Sample Span</div>
+            <div class="text-2xl font-semibold font-mono-num text-gray-900 mt-1">30 Years</div>
+            <div class="text-[11px] text-gray-400 mt-0.5">U.S. income &amp; consumption</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Dynamics</div>
+            <div class="text-2xl font-semibold text-gray-900 mt-1">IRF + ECM</div>
+            <div class="text-[11px] text-gray-400 mt-0.5">Shock transmission</div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl p-6 space-y-5">
+          <h3 class="text-sm font-semibold text-gray-900">Econometric Workflow &amp; Diagnostics</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-lg bg-gray-50 border border-gray-200/80 space-y-1.5">
+              <div class="text-xs font-mono-num text-gray-400">STEP 01</div>
+              <div class="text-sm font-semibold text-gray-900">Stationarity &amp; Unit Roots</div>
+              <p class="text-xs text-gray-600 leading-relaxed">Applied Augmented Dickey-Fuller (ADF) unit-root tests to U.S. disposable income and consumption series to determine integration order.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-gray-50 border border-gray-200/80 space-y-1.5">
+              <div class="text-xs font-mono-num text-gray-400">STEP 02</div>
+              <div class="text-sm font-semibold text-gray-900">Cointegration Testing</div>
+              <p class="text-xs text-gray-600 leading-relaxed">Ran Engle-Granger cointegration tests to evaluate long-run equilibrium relationships between income and consumption.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-gray-50 border border-gray-200/80 space-y-1.5">
+              <div class="text-xs font-mono-num text-gray-400">STEP 03</div>
+              <div class="text-sm font-semibold text-gray-900">VAR(1) &amp; Impulse Responses</div>
+              <p class="text-xs text-gray-600 leading-relaxed">Estimated VAR(1) in SAS (<span class="font-mono-num">PROC VARMAX</span>) and traced dynamic shock transmission via Impulse Response Functions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-4 border-t border-gray-200 text-xs">
+          <button type="button" data-jump="credit-risk" class="text-gray-500 hover:text-gray-900 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Credit Risk</button>
+          <button type="button" data-jump="copula-garch" class="text-gray-900 font-medium inline-flex items-center gap-1">Next: Copula-GARCH <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </section>
+
+      <!-- VIEW: 03 COPULA-GARCH -->
+      <section id="view-copula-garch" class="view-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-200 pb-5">
+          <div>
+            <div class="text-xs font-mono-num text-gray-400">PROJECT 03 · MARKET REGIMES &amp; PORTFOLIO RISK</div>
+            <h2 class="text-2xl font-semibold tracking-tight text-gray-900 mt-1">Copula-GARCH: Market Regimes &amp; Portfolio Risk</h2>
+          </div>
+          <a href="https://github.com/Sshahsavar/COPULA-MODELS" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 hover:border-gray-900 hover:text-gray-900 shrink-0">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i> View Code
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Assets</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">10</div>
+            <div class="text-[11px] text-gray-400 mt-0.5">Industry portfolios</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Copulas Tested</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">8</div>
+            <div class="text-[11px] text-gray-400 mt-0.5">Clayton, Gumbel, Vine</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Simulations</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">10,000</div>
+            <div class="text-[11px] text-gray-400 mt-0.5">Monte Carlo scenarios</div>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-4">
+            <div class="text-xs text-gray-500">Rolling Window</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">1,000d</div>
+            <div class="text-[11px] text-gray-400 mt-0.5">vs. CCC-GARCH</div>
+          </div>
+        </div>
+
+        <!-- Interactive Regime Selector -->
+        <div class="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-gray-900">Rolling Diebold-Mariano Regime Findings</h3>
+              <p class="text-xs text-gray-500">Select a market regime (2000–2023) to inspect model performance</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="regime-tabs">
+              <button type="button" data-regime="calm" class="tab-btn active px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700">2006–08 Calm</button>
+              <button type="button" data-regime="crash" class="tab-btn px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700">2008 Crash</button>
+              <button type="button" data-regime="recovery" class="tab-btn px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700">2020 Recovery</button>
+            </div>
+          </div>
+
+          <div id="regime-output" class="p-4 rounded-lg bg-gray-50 border border-gray-200/80 space-y-2">
+            <div class="text-xs font-mono-num text-gray-400" id="regime-badge">REGIME · 2006–2008</div>
+            <div class="text-base font-semibold text-gray-900" id="regime-title">Tail-Dependence Models Lost in Calm Markets</div>
+            <p class="text-xs text-gray-600 leading-relaxed" id="regime-desc">
+              During the low-volatility 2006–2008 window, rolling Diebold-Mariano tests showed that tail-dependent copulas lost to simpler benchmarks, highlighting the cost of overfitting tail risk during tranquil regimes.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+          <div class="text-sm font-semibold text-gray-900">Methodology Summary</div>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Modeled daily returns of 10 industry portfolios (2000–2023) using <span class="font-medium text-gray-900">EGARCH skew-t</span> marginal distributions paired with 8 copula families (including Clayton, Gumbel, and vine copulas). Constructed minimum-variance portfolios from 10,000 Monte Carlo scenarios and evaluated out-of-sample performance in 1,000-day rolling windows against CCC-GARCH.
+          </p>
+        </div>
+
+        <div class="flex justify-between pt-4 border-t border-gray-200 text-xs">
+          <button type="button" data-jump="var-macro" class="text-gray-500 hover:text-gray-900 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Macro VAR</button>
+          <button type="button" data-jump="sql-analytics" class="text-gray-900 font-medium inline-flex items-center gap-1">Next: SQL Analytics <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </section>
+
+      <!-- VIEW: 04 SQL ANALYTICS -->
+      <section id="view-sql-analytics" class="view-section hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-200 pb-5">
+          <div>
+            <div class="text-xs font-mono-num text-gray-400">PROJECT 04 · MYSQL / SQLITE</div>
+            <h2 class="text-2xl font-semibold tracking-tight text-gray-900 mt-1">Relational Database Analytics &amp; Cohort Tracking</h2>
+          </div>
+          <a href="https://github.com/Sshahsavar/SQL-Music-Store-Analysis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 hover:border-gray-900 hover:text-gray-900 shrink-0">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i> View Code
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+            <div class="text-sm font-semibold text-gray-900">Transaction &amp; Cohort Retention</div>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Authored multi-table joins, Common Table Expressions (CTEs), and window functions in MySQL and SQLite to track customer purchase cadence and cohort retention over time.
+            </p>
+          </div>
+          <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+            <div class="text-sm font-semibold text-gray-900">Customer Tier &amp; Regional Segmentation</div>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              Segmented revenue data using conditional logic (<span class="font-mono-num">CASE WHEN</span>) to evaluate customer tier concentration and regional revenue distribution.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive SQL Technique Explorer -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-sm font-semibold text-gray-900">Core SQL Patterns Applied</div>
+            <div class="flex gap-1.5" id="sql-tabs">
+              <button type="button" data-sql="cohort" class="tab-btn active px-3 py-1 rounded-md border border-gray-200 bg-white text-xs font-medium text-gray-700">CTEs &amp; Window</button>
+              <button type="button" data-sql="tier" class="tab-btn px-3 py-1 rounded-md border border-gray-200 bg-white text-xs font-medium text-gray-700">CASE WHEN Tiers</button>
+            </div>
+          </div>
+          <pre id="sql-code-block" class="p-4 rounded-lg bg-gray-900 text-gray-100 text-xs font-mono-num overflow-x-auto leading-relaxed"></pre>
+        </div>
+
+        <div class="flex justify-between pt-4 border-t border-gray-200 text-xs">
+          <button type="button" data-jump="copula-garch" class="text-gray-500 hover:text-gray-900 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Copula-GARCH</button>
+          <button type="button" data-jump="experience" class="text-gray-900 font-medium inline-flex items-center gap-1">Next: Experience &amp; Skills <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </section>
+
+      <!-- VIEW: EXPERIENCE & SKILLS -->
+      <section id="view-experience" class="view-section hidden space-y-6">
+        <div class="border-b border-gray-200 pb-5">
+          <div class="text-xs font-mono-num text-gray-400">BACKGROUND</div>
+          <h2 class="text-2xl font-semibold tracking-tight text-gray-900 mt-1">Professional Experience &amp; Technical Skills</h2>
+        </div>
+
+        <!-- Experience Timeline -->
+        <div class="space-y-4">
+          <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+              <h3 class="text-sm font-semibold text-gray-900">Teaching Assistant · York University</h3>
+              <span class="text-xs font-mono-num text-gray-400">2025 – 2026</span>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed">Graded coursework and communicated economic and mathematical concepts to undergraduate students.</p>
+          </div>
+
+          <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+              <h3 class="text-sm font-semibold text-gray-900">Research Coordinator · Rahman Research Institution (NGO)</h3>
+              <span class="text-xs font-mono-num text-gray-400">2017 – 2023</span>
+            </div>
+            <ul class="text-xs text-gray-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>Coordinated research design for “Future of Iran from the Lens of Social Science” (2022–2023) and contributed to welfare-policy research on the economic effects of COVID-19 (2020–2021).</li>
+              <li>Contributed to an evaluation framework for NGOs using interview and survey-based research to assess organizational practices and governance.</li>
+              <li>Served on the editorial team for Radio Raha, developing two 10-episode podcast series on Human Development (2022–2023) and Inequality (2021–2022).</li>
+            </ul>
+          </div>
+
+          <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+              <h3 class="text-sm font-semibold text-gray-900">Operations Manager · 5th Garden Coffee Shop</h3>
+              <span class="text-xs font-mono-num text-gray-400">2021 – 2022</span>
+            </div>
+            <ul class="text-xs text-gray-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li>Managed daily operations, staff scheduling, and inventory control; reorganized workflows following the COVID-19 lockdown.</li>
+              <li>Developed an Excel-based tool to record purchases and sales, update wholesale item costs, and recommend product prices in response to inflation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
+          <h3 class="text-sm font-semibold text-gray-900">Technical Skills</h3>
+          <div class="space-y-3 text-xs">
+            <div>
+              <span class="font-semibold text-gray-900">Languages &amp; Tools:</span>
+              <span class="text-gray-600"> SAS (Enterprise Guide, PROC VARMAX), SQL (joins, CTEs, window functions), Python (pandas, scikit-learn, LightGBM), R, Excel, Power BI, Git</span>
+            </div>
+            <div>
+              <span class="font-semibold text-gray-900">Credit Risk &amp; Stress Testing:</span>
+              <span class="text-gray-600"> PD Scorecards (WOE/IV), LGD &amp; EAD, Expected Loss, Model Validation (AUC, KS, PSI/CSI, Out-of-Time), Cut-off Strategy, Stress Testing, Vintage &amp; Portfolio Monitoring, Data Validation</span>
+            </div>
+            <div>
+              <span class="font-semibold text-gray-900">Statistics &amp; Econometrics:</span>
+              <span class="text-gray-600"> Logistic Regression, Gradient Boosting, SHAP, Copulas, GARCH, VAR, Cointegration, Monte Carlo Simulation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-4 border-t border-gray-200 text-xs">
+          <button type="button" data-jump="sql-analytics" class="text-gray-500 hover:text-gray-900 inline-flex items-center gap-1"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> SQL Analytics</button>
+          <button type="button" data-jump="overview" class="text-gray-900 font-medium inline-flex items-center gap-1">Back to Overview <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-gray-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg">
+    Email copied to clipboard
+  </div>
+
+  <script>
+    const REGIME_DATA = {
+      calm: {
+        badge: 'REGIME · 2006–2008 CALM MARKET',
+        title: 'Tail-Dependence Models Lost in Calm Markets',
+        desc: 'Rolling Diebold-Mariano tests showed that during the low-volatility 2006–2008 window, tail-dependent copula models underperformed simpler benchmarks.'
+      },
+      crash: {
+        badge: 'REGIME · 2008 FINANCIAL CRISIS',
+        title: 'Short-Selling Paradox: Crash-Blind Gumbel Beat Rotated Gumbel',
+        desc: 'In 2008, the crash-blind Gumbel copula outperformed the crash-aware Rotated Gumbel copula by naturally limiting extreme short positions in minimum-variance portfolios.'
+      },
+      recovery: {
+        badge: 'REGIME · 2020 RECOVERY',
+        title: 'Gumbel Copula Outperformed in the 2020 Recovery',
+        desc: 'During the sharp 2020 rebound, upper-tail dependence captured by the Gumbel copula led to stronger out-of-sample portfolio performance under rolling Diebold-Mariano tests.'
+      }
+    };
+
+    const SQL_SNIPPETS = {
+      cohort: `-- Cohort retention & repeat purchase cadence (MySQL / SQLite)
+WITH first_purchase AS (
+  SELECT
+    customer_id,
+    MIN(DATE(invoice_date)) AS cohort_date
+  FROM invoices
+  GROUP BY customer_id
+)
+SELECT
+  f.cohort_date,
+  COUNT(DISTINCT i.customer_id) AS active_customers,
+  SUM(i.total) OVER (PARTITION BY f.cohort_date) AS cohort_revenue
+FROM invoices i
+JOIN first_purchase f ON i.customer_id = f.customer_id
+GROUP BY f.cohort_date, i.customer_id, i.total;`,
+      tier: `-- Customer tier & regional revenue concentration
+SELECT
+  billing_country,
+  CASE
+    WHEN total_spent >= 45 THEN 'Tier 1 (High)'
+    WHEN total_spent >= 35 THEN 'Tier 2 (Mid)'
+    ELSE 'Tier 3 (Standard)'
+  END AS customer_tier,
+  COUNT(*) AS customer_count,
+  ROUND(SUM(total_spent), 2) AS tier_revenue
+FROM customer_revenue_summary
+GROUP BY billing_country, customer_tier
+ORDER BY tier_revenue DESC;`
+    };
+
+    let baselChartInstance = null;
+    let secChartInstance = null;
+
+    function initCharts() {
+      const baselCanvas = document.getElementById('baselChart');
+      if (baselCanvas && !baselChartInstance && typeof Chart !== 'undefined') {
+        baselChartInstance = new Chart(baselCanvas, {
+          type: 'bar',
+          data: {
+            labels: ['Baseline Scenario', 'Severe Scenario (+5pp Unemp.)'],
+            datasets: [{
+              label: 'Modeled Capital ($M)',
+              data: [6.6153, 6.71],
+              backgroundColor: ['#94a3b8', '#0f172a'],
+              borderRadius: 6,
+              barPercentage: 0.48
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `$${ctx.parsed.y.toFixed(3)}M`
+                }
+              }
+            },
+            scales: {
+              y: {
+                min: 6.4,
+                max: 6.8,
+                grid: { color: '#f1f5f9' },
+                ticks: { callback: (v) => `$${v.toFixed(2)}M`, font: { size: 11 } }
+              },
+              x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+      }
+
+      const secCanvas = document.getElementById('securitizationChart');
+      if (secCanvas && !secChartInstance && typeof Chart !== 'undefined') {
+        secChartInstance = new Chart(secCanvas, {
+          type: 'bar',
+          data: {
+            labels: ['Policy Risk Limit', 'Baseline Senior Shortfall (Clayton)'],
+            datasets: [{
+              label: 'Shortfall Probability (%)',
+              data: [1.0, 1.5],
+              backgroundColor: ['#cbd5e1', '#be123c'],
+              borderRadius: 6,
+              barPercentage: 0.45
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.parsed.y.toFixed(2)}%`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 2.0,
+                grid: { color: '#f1f5f9' },
+                ticks: { callback: (v) => `${v.toFixed(1)}%`, font: { size: 11 } }
+              },
+              x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    function setActiveView(viewId) {
+      document.querySelectorAll('.view-section').forEach((el) => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+
+      if (viewId === 'credit-risk') {
+        initCharts();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      closeMobileSidebar();
+    }
+
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      // Sidebar navigation
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveView(btn.dataset.view));
+      });
+
+      // Jump buttons inside content
+      document.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => setActiveView(btn.dataset.jump));
+      });
+
+      // Mobile drawer
+      document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
+      document.getElementById('close-menu-btn').addEventListener('click', closeMobileSidebar);
+      document.getElementById('sidebar-backdrop').addEventListener('click', closeMobileSidebar);
+
+      // Copy email
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        const email = 'shahab.shvr@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => showToast('Email copied: ' + email)).catch(() => showToast(email));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = email;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Email copied: ' + email);
+        }
+      });
+
+      // Credit Risk sub-tabs
+      document.querySelectorAll('[data-cr-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.crTab;
+          document.querySelectorAll('[data-cr-tab]').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.cr-panel').forEach((p) => p.classList.add('hidden'));
+          document.getElementById(`cr-panel-${tab}`).classList.remove('hidden');
+          initCharts();
+        });
+      });
+
+      // Regime tabs
+      document.querySelectorAll('[data-regime]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const r = REGIME_DATA[btn.dataset.regime];
+          document.querySelectorAll('[data-regime]').forEach((b) => b.classList.toggle('active', b === btn));
+          document.getElementById('regime-badge').textContent = r.badge;
+          document.getElementById('regime-title').textContent = r.title;
+          document.getElementById('regime-desc').textContent = r.desc;
+        });
+      });
+
+      // SQL snippet tabs
+      const sqlBlock = document.getElementById('sql-code-block');
+      sqlBlock.textContent = SQL_SNIPPETS.cohort;
+      document.querySelectorAll('[data-sql]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-sql]').forEach((b) => b.classList.toggle('active', b === btn));
+          sqlBlock.textContent = SQL_SNIPPETS[btn.dataset.sql];
+        });
+      });
+    });
+  </script>
+</body>
+</html>
