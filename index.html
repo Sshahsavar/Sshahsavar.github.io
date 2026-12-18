@@ -288,10 +288,10 @@
           <table class="w-full text-xs sm:text-sm font-mono-num">
             <thead><tr class="text-gray-500 border-b border-gray-200"><th class="text-left font-medium py-2"></th><th class="text-right font-medium py-2">+0</th><th class="text-right font-medium py-2">+2</th><th class="text-right font-medium py-2">+5</th></tr></thead>
             <tbody class="text-gray-800">
-              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Expected 36-month loss ($M)</td><td class="text-right">1,039</td><td class="text-right">918</td><td class="text-right">984</td></tr>
-              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Loss rate (% of balance)</td><td class="text-right">11.0</td><td class="text-right">9.7</td><td class="text-right">10.4</td></tr>
-              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Lowest capital ratio over 3 years</td><td class="text-right">10.3%</td><td class="text-right">11.4%</td><td class="text-right">10.8%</td></tr>
-              <tr><td class="py-2 font-sans text-gray-600">99.9% loss, Gaussian copula ($M)</td><td class="text-right">2,256</td><td class="text-right">2,075</td><td class="text-right">2,182</td></tr>
+              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Expected 36-month loss ($M)</td><td class="text-right">1,042</td><td class="text-right">924</td><td class="text-right">990</td></tr>
+              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Loss rate (% of balance)</td><td class="text-right">11.0</td><td class="text-right">9.8</td><td class="text-right">10.5</td></tr>
+              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Lowest capital ratio over 3 years</td><td class="text-right">10.4%</td><td class="text-right">11.5%</td><td class="text-right">10.9%</td></tr>
+              <tr><td class="py-2 font-sans text-gray-600">99.9% loss, Gaussian copula ($M)</td><td class="text-right">2,255</td><td class="text-right">2,083</td><td class="text-right">2,185</td></tr>
             </tbody>
           </table>
           </div>
@@ -299,11 +299,11 @@
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">Main findings</h3>
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-600 leading-relaxed">
-            <li><b>The scenarios are realistic.</b> In +5, output falls 5% below potential, inflation turns negative and the policy rate stays at its floor for seven quarters.</li>
-            <li><b>The credit model turns the recession into lower losses.</b> +2 lowers the loss by $120M and +5 by $54M.</li>
+            <li><b>The scenarios are realistic.</b> In +5, real GDP falls 4.9% (about $1 trillion) below the no-shock path, inflation falls to about −1% and the policy rate stays at its floor for seven quarters.</li>
+            <li><b>The credit model turns the recession into lower losses.</b> +2 lowers the loss by $118M and +5 by $52M.</li>
             <li><b>This is a model limitation, not resilience.</b> The loan data have no recession. In 2010–2018 defaults rose while unemployment fell and inflation rose, so the PD model links a low-inflation recession to fewer defaults.</li>
-            <li><b>Model choices matter more than the scenario.</b> The copula and correlation move the 99.9% loss by $1.1–1.4 billion; the +5 scenario moves it by −$74M.</li>
-            <li><b>The capital buffer is thin against model error.</b> No unemployment shock up to +20 pp breaks the 8% minimum. A 32% rise in PD, or a 47% rise in correlation, does.</li>
+            <li><b>Model choices matter more than the scenario.</b> The copula and correlation move the 99.9% loss by $1.1–1.4 billion; the +5 scenario moves it by −$70M.</li>
+            <li><b>The capital buffer is thin against model error.</b> No unemployment shock up to +20 pp breaks the 8% minimum. A 33% rise in PD, or a 47% rise in correlation, does.</li>
           </ul>
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
@@ -543,7 +543,7 @@
           <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The scenarios set only unemployment. The PD model also needs inflation and interest rates. A chain of four simple, tested equations turns each unemployment path into the other variables:</p>
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-600 leading-relaxed">
             <li><b>Okun's law:</b> unemployment gap → output gap (OLS, Newey–West errors).</li>
-            <li><b>Phillips curve:</b> change in unemployment → inflation (VAR, 5 lags).</li>
+            <li><b>Phillips curve:</b> change in unemployment → change in inflation (VAR in first differences, 8 lags).</li>
             <li><b>Taylor rule:</b> inflation and output gap → policy rate, starting from the actual 2019 rate, with a floor.</li>
             <li><b>Term structure:</b> policy rate → 3-year Treasury (cointegration).</li>
           </ul>
@@ -564,14 +564,14 @@
           <img src="images/p3_backtest_2007.png" alt="Out-of-sample backtest from 2007Q4" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">Out-of-sample backtest from 2007Q4</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Given the actual unemployment path, and with every equation estimated only on data up to 2007Q4, the chain beat a no-change forecast for all four variables in the 2008–2009 crisis. Its rate forecasts are weak in the zero-rate years after 2010.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">Given the actual unemployment path, and with every equation estimated only on data up to 2007Q4, the chain beat a no-change forecast for all four variables in the 2008–2009 crisis. It is weaker for rates in the zero-rate years after 2010, and for inflation when the oil price moves sharply (the chain has no oil price).</p>
           </figcaption>
         </figure>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p3_scenarios.png" alt="The three scenarios" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">The three scenarios</div>
-            <p class="text-xs text-gray-600 leading-relaxed">In +5, GDP shrinks 3% in a year, inflation turns slightly negative and the policy rate stays at the floor for seven quarters.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">In +5, real GDP is 4.9% (about $1 trillion) below the no-shock path and shrinks 3% in a year, inflation falls to about −1% and the policy rate stays at the floor for seven quarters.</p>
           </figcaption>
         </figure>
       </section>
@@ -593,15 +593,15 @@
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">36-month loss, +0</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">$1,039M</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">$1,042M</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">36-month loss, +5</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">$984M</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">$990M</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">Change, +5</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">−5.2%</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">−5.0%</div>
           </div>
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
@@ -611,7 +611,7 @@
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">What the channel test showed</h3>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Running +5 with one input at a time shows that <b>both channels lower the loss</b>: state unemployment by $10M and inflation and rates by $45M. The PD model learned the 2010–2018 trends, so a recession with low inflation looks safer to it. This is reported as a model limitation.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Running +5 with one input at a time shows that <b>both channels lower the loss</b>: state unemployment by $11M and inflation and rates by $42M. The PD model learned the 2010–2018 trends, so a recession with low inflation looks safer to it. This is reported as a model limitation.</p>
         </div>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p3_defaults_losses.png" alt="Defaults and expected losses by scenario" loading="lazy" class="w-full h-auto rounded" />
@@ -642,7 +642,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">Lowest capital ratio</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">10.3%</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">10.4%</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">Minimum</div>
@@ -650,7 +650,7 @@
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">PD multiplier to 8%</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">1.32×</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">1.33×</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">Correlation multiplier to 8%</div>
@@ -664,7 +664,7 @@
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">Result</h3>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Capital stays above 8% in every scenario. <b>No unemployment shock up to +20 pp breaks the minimum, but a 32% rise in PD or a 47% rise in correlation does.</b> In 2008–2010, US consumer charge-offs roughly doubled, so a 32% PD error is plausible. Recommendation: use the scenario results only with a PD overlay, and report the copula and correlation range with every result.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Capital stays above 8% in every scenario. <b>No unemployment shock up to +20 pp breaks the minimum, but a 33% rise in PD or a 47% rise in correlation does.</b> In 2008–2010, US consumer charge-offs roughly doubled, so a 33% PD error is plausible. Recommendation: use the scenario results only with a PD overlay, and report the copula and correlation range with every result.</p>
         </div>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p3_capital_ratio.png" alt="Capital ratio over the stress horizon" loading="lazy" class="w-full h-auto rounded" />
@@ -677,7 +677,7 @@
           <img src="images/p3_reverse_stress.png" alt="Reverse stress search" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">Reverse stress search</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Left: the capital ratio barely moves as the unemployment shock grows. Right: a PD multiplier of 1.32 brings the ratio to 8%.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">Left: the capital ratio barely moves as the unemployment shock grows. Right: a PD multiplier of 1.33 brings the ratio to 8%.</p>
           </figcaption>
         </figure>
       </section>
