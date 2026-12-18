@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shahab Shahsavar — Quantitative Analyst</title>
-  <meta name="claude:search" content="Personal portfolio page of a quantitative analyst. A sidebar opens an overview and a credit risk stress testing project on Lending Club loans, with sections for data, LGD, PD, a macroeconomic VECM, losses, copulas, Basel capital, reverse stress testing and model management, each with key figures and charts." />
+  <meta name="claude:search" content="Personal portfolio page of a quantitative analyst. A sidebar opens an overview and a credit risk stress testing project on Lending Club loans, with sections for data, LGD, PD, a macroeconomic model, losses, copulas, Basel capital, reverse stress testing and model management, each with key figures and charts." />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,7 +96,7 @@
         <div class="pl-2 space-y-0.5">
           <button type="button" data-view="cr-macro" class="nav-item w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-left text-gray-600 hover:bg-gray-100">
             <span class="nav-code font-mono-num text-[11px] text-gray-400">3.1</span>
-            <span>Macro model (VECM)</span>
+            <span>Macro model</span>
           </button>
           <button type="button" data-view="cr-losses" class="nav-item w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-xs text-left text-gray-600 hover:bg-gray-100">
             <span class="nav-code font-mono-num text-[11px] text-gray-400">3.2</span>
@@ -187,7 +187,7 @@
             Shahab Shahsavar
           </h2>
           <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
-            Quantitative Analyst with an MA in Economics (A− GPA) and hands-on experience in credit risk model development, macroeconomic stress testing and model risk management. Built an end-to-end stress test of a $9.5 billion consumer loan portfolio: PD and LGD models, a VECM scenario engine, copula tail losses, Basel II IRB capital and reverse stress testing, documented under SR 11-7 and OSFI E-23. Skilled in Python, SQL, SAS and R. FRM Part I candidate.
+            Quantitative Analyst with an MA in Economics (A− GPA) and hands-on experience in credit risk model development, macroeconomic stress testing and model risk management. Built an end-to-end stress test of a $9.5 billion consumer loan portfolio: PD and LGD models, a macroeconomic scenario model, copula tail losses, Basel II IRB capital and reverse stress testing, documented under SR 11-7 and OSFI E-23. Skilled in Python, SQL, SAS and R. FRM Part I candidate.
           </p>
         </div>
 
@@ -195,7 +195,7 @@
         <button type="button" data-goto="cr-summary" class="w-full text-left bg-white border border-gray-200 rounded-xl p-5 space-y-2 hover:border-gray-900 transition-colors">
           <div class="text-xs font-semibold uppercase tracking-wider text-gray-400">Featured project</div>
           <div class="text-sm font-semibold text-gray-900">Credit risk stress testing of a $9.5 billion consumer loan portfolio</div>
-          <p class="text-xs text-gray-600 leading-relaxed">LGD and PD models, a VECM macro scenario engine, copula tail losses, Basel II capital, reverse stress testing and a model management review, built in Python on Lending Club loans. <span class="font-medium text-gray-900">Open the project →</span></p>
+          <p class="text-xs text-gray-600 leading-relaxed">LGD and PD models, a macroeconomic scenario model, copula tail losses, Basel II capital, reverse stress testing and a model management review, built in Python on Lending Club loans. <span class="font-medium text-gray-900">Open the project →</span></p>
         </button>
 
         <!-- Education -->
@@ -279,19 +279,19 @@
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">The question</h3>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">This project measures how the credit losses and the regulatory capital of a consumer loan portfolio change when unemployment rises. It uses Lending Club unsecured personal loans issued from 2007 to 2018, observed in a snapshot from March 2019, and builds the main parts of a bank stress test in Python.</p>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The test starts from 46,087 active loans that represent a balance of $9,465 million. It compares three hypothetical paths for US unemployment over 12 quarters: <b>+0</b> (unemployment stays at 3.8%), <b>+2</b> and <b>+5</b> percentage points.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">How much would a consumer loan portfolio lose if unemployment rose, and would its capital be enough? The project builds the main parts of a bank stress test in Python on Lending Club personal loans (2007–2018, snapshot of March 2019).</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The test starts from 46,087 active loans with a balance of $9,465 million. It compares three paths for US unemployment over 12 quarters: <b>+0</b> (stays at 3.9%), <b>+2</b> and <b>+5</b> percentage points.</p>
         </div>
-        <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
+        <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">Main results</h3>
           <div class="overflow-x-auto">
           <table class="w-full text-xs sm:text-sm font-mono-num">
             <thead><tr class="text-gray-500 border-b border-gray-200"><th class="text-left font-medium py-2"></th><th class="text-right font-medium py-2">+0</th><th class="text-right font-medium py-2">+2</th><th class="text-right font-medium py-2">+5</th></tr></thead>
             <tbody class="text-gray-800">
-              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Expected 36-month loss ($M)</td><td class="text-right">953</td><td class="text-right">981</td><td class="text-right">993</td></tr>
-              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Loss rate (% of balance)</td><td class="text-right">10.1</td><td class="text-right">10.4</td><td class="text-right">10.5</td></tr>
-              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Lowest capital ratio over 3 years</td><td class="text-right">10.3%</td><td class="text-right">10.1%</td><td class="text-right">10.0%</td></tr>
-              <tr><td class="py-2 font-sans text-gray-600">99.9% loss, Gaussian copula ($M)</td><td class="text-right">2,163</td><td class="text-right">2,206</td><td class="text-right">2,231</td></tr>
+              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Expected 36-month loss ($M)</td><td class="text-right">1,039</td><td class="text-right">918</td><td class="text-right">984</td></tr>
+              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Loss rate (% of balance)</td><td class="text-right">11.0</td><td class="text-right">9.7</td><td class="text-right">10.4</td></tr>
+              <tr class="border-b border-gray-100"><td class="py-2 font-sans text-gray-600">Lowest capital ratio over 3 years</td><td class="text-right">10.3%</td><td class="text-right">11.4%</td><td class="text-right">10.8%</td></tr>
+              <tr><td class="py-2 font-sans text-gray-600">99.9% loss, Gaussian copula ($M)</td><td class="text-right">2,256</td><td class="text-right">2,075</td><td class="text-right">2,182</td></tr>
             </tbody>
           </table>
           </div>
@@ -299,29 +299,28 @@
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">Main findings</h3>
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-600 leading-relaxed">
-            <li><b>The portfolio loses about 10% of its balance in three years even without a shock.</b> This is the normal loss level of unsecured consumer loans with this risk mix.</li>
-            <li><b>The scenarios add little.</b> The +5 scenario raises losses by only 4.3%, and capital stays above the 8% minimum.</li>
-            <li><b>The small response is a model limitation, not evidence of resilience.</b> The loan data cover one long expansion in which defaults rose while unemployment fell, so the PD model learned no link between unemployment and default.</li>
-            <li><b>Model choices matter much more than the scenario.</b> The copula and correlation choice changes the 99.9% loss by $1.1 to $1.5 billion. The +5 scenario changes it by $68 million.</li>
-            <li><b>The capital buffer is thin against model error.</b> No unemployment shock up to +20 pp brings capital below 8%. A 33% increase in default probabilities, or a 46% increase in asset correlation, does.</li>
-            <li><b>The models perform well on what they were built for.</b> The PD model has a default AUC of 0.76 to 0.79 in every year, the LGD model has a dollar bias of +0.3% on the test period, and all 13 reproducibility checks pass.</li>
+            <li><b>The scenarios are realistic.</b> In +5, output falls 5% below potential, inflation turns negative and the policy rate stays at its floor for seven quarters.</li>
+            <li><b>The credit model turns the recession into lower losses.</b> +2 lowers the loss by $120M and +5 by $54M.</li>
+            <li><b>This is a model limitation, not resilience.</b> The loan data have no recession. In 2010–2018 defaults rose while unemployment fell and inflation rose, so the PD model links a low-inflation recession to fewer defaults.</li>
+            <li><b>Model choices matter more than the scenario.</b> The copula and correlation move the 99.9% loss by $1.1–1.4 billion; the +5 scenario moves it by −$74M.</li>
+            <li><b>The capital buffer is thin against model error.</b> No unemployment shock up to +20 pp breaks the 8% minimum. A 32% rise in PD, or a 47% rise in correlation, does.</li>
           </ul>
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">How the parts fit together</h3>
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-600 leading-relaxed">
-            <li><b>Part 0. Data foundation:</b> sample, default definition, EAD, recoveries and macro history.</li>
-            <li><b>Part 1. LGD:</b> two-stage logit, chosen over LightGBM with yearly Diebold–Mariano tests.</li>
-            <li><b>Part 2. PD:</b> monthly competing-risk model for default and prepayment, with LightGBM selected.</li>
-            <li><b>Part 3. Stress testing:</b> VECM macro scenarios, monthly loss roll-forward, copulas, Basel II IRB capital and reverse stress testing.</li>
-            <li><b>Part 4. Model management:</b> inventory, reproducibility checks, validation scorecard, monitoring and a model risk register under SR 11-7 and OSFI E-23.</li>
+            <li><b>0. Data:</b> sample, default definition, EAD, recoveries, macro history.</li>
+            <li><b>1. LGD:</b> two-stage logit, chosen over LightGBM with out-of-time tests.</li>
+            <li><b>2. PD:</b> monthly competing-risk model (default vs. prepayment), LightGBM.</li>
+            <li><b>3. Stress testing:</b> macro model, 36-month loss roll-forward, copulas, Basel II capital, reverse stress testing.</li>
+            <li><b>4. Model management:</b> validation, monitoring and a risk register under SR 11-7 and OSFI E-23.</li>
           </ul>
         </div>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p4_stress_drivers.png" alt="What moves the stress result" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">What moves the stress result</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Modeling choices (purple) change the 36-month loss far more than the unemployment scenarios (gray). The copula family and the correlation level move the 99.9% loss by more than $1 billion.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">Modeling choices (purple) move the loss by more than $1 billion. The unemployment scenarios (gray) move it by less than $100 million, and in the wrong direction.</p>
           </figcaption>
         </figure>
       </section>
@@ -515,7 +514,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-gray-200 pb-4">
           <div>
             <div class="text-xs font-mono-num text-gray-400">CREDIT RISK · 3.1 STRESS TESTING</div>
-            <h2 class="text-2xl font-semibold tracking-tight text-gray-900 mt-1">Macroeconomic model (VECM)</h2>
+            <h2 class="text-2xl font-semibold tracking-tight text-gray-900 mt-1">Macroeconomic model</h2>
           </div>
           <a href="https://github.com/Sshahsavar/Credit_Risk_Management" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 hover:border-gray-900 shrink-0">
             <i data-lucide="github" class="w-3.5 h-3.5"></i> Part_3_Stress_Testing.ipynb
@@ -523,16 +522,16 @@
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-white border border-gray-200 rounded-xl p-4">
-            <div class="text-xs text-gray-500">Variables</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">6</div>
+            <div class="text-xs text-gray-500">Linked equations</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">4</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
-            <div class="text-xs text-gray-500">Estimation sample</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">1985–2008</div>
+            <div class="text-xs text-gray-500">Sample</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">1985–2019</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
-            <div class="text-xs text-gray-500">Correct theory signs</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">6 of 8</div>
+            <div class="text-xs text-gray-500">Expected signs</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">4 of 4</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">Horizon</div>
@@ -541,32 +540,38 @@
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">Problem and approach</h3>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The scenarios set only unemployment. A <b>vector error correction model</b> (statsmodels) turns each unemployment path into paths for output, inflation and interest rates by <b>conditional forecasting</b>. The six quarterly variables are oil price growth, the unemployment gap, the output gap, core inflation, the fed funds rate and the 3-year Treasury yield.</p>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The notebook tests stationarity (ADF and KPSS), cointegration (Johansen), residuals, Granger causality, impulse-response signs (Okun's law, Phillips curve, Taylor rule, IS curve, term structure) and the variance decomposition. Conditional forecasts are backtested from 2007Q4, 2010Q4, 2013Q4 and 2016Q1.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The scenarios set only unemployment. The PD model also needs inflation and interest rates. A chain of four simple, tested equations turns each unemployment path into the other variables:</p>
+          <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-600 leading-relaxed">
+            <li><b>Okun's law:</b> unemployment gap → output gap (OLS, Newey–West errors).</li>
+            <li><b>Phillips curve:</b> change in unemployment → inflation (VAR, 5 lags).</li>
+            <li><b>Taylor rule:</b> inflation and output gap → policy rate, starting from the actual 2019 rate, with a floor.</li>
+            <li><b>Term structure:</b> policy rate → 3-year Treasury (cointegration).</li>
+          </ul>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Before each equation, ADF, KPSS, Johansen and Engle–Granger tests decide its form, so no regression is spurious.</p>
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
-          <h3 class="text-sm font-semibold text-gray-900">The key decision: why 1985–2008</h3>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The first version, estimated on 1985–2019, failed the residual tests. In three separate test notebooks I compared headline and core inflation, a pre-2009 sample, a shadow rate and gradient boosting with oil and food prices. <b>The zero-rate years after 2008 broke the model, while core inflation and oil prices helped.</b> Gradient boosting was not significantly better than the VECM or a no-change forecast for any variable, so it was used only as evidence that the weak links are a limit of the data. The final model has clean residuals and stable dynamics.</p>
+          <h3 class="text-sm font-semibold text-gray-900">The key decision: a simple chain instead of a VECM</h3>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">An earlier six-variable VECM had weak statistical support and two wrong signs. I rebuilt the model as a chain of four textbook links and compared both in out-of-sample backtests. <b>The chain beat the VECM for the output gap, and every link has the expected sign.</b> It is also easy to explain and to replace.</p>
         </div>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
-          <img src="images/p3_impulse_responses.png" alt="Impulse responses to a +1 pp unemployment shock" loading="lazy" class="w-full h-auto rounded" />
+          <img src="images/p3_okun.png" alt="Okun's law, 1985–2019" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
-            <div class="text-sm font-semibold text-gray-900">Impulse responses to a +1 pp unemployment shock</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Output falls (Okun's law), core inflation falls (Phillips curve), and the policy and market rates fall. The Taylor response to inflation and the IS curve have the wrong sign, which is reported as a limitation.</p>
+            <div class="text-sm font-semibold text-gray-900">Okun's law, 1985–2019</div>
+            <p class="text-xs text-gray-600 leading-relaxed">A 1 pp rise in the unemployment gap lowers the output gap by 1.0 pp (R² 0.80).</p>
           </figcaption>
         </figure>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
-          <img src="images/p3_backtest_2007.png" alt="Conditional backtest from 2007Q4" loading="lazy" class="w-full h-auto rounded" />
+          <img src="images/p3_backtest_2007.png" alt="Out-of-sample backtest from 2007Q4" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
-            <div class="text-sm font-semibold text-gray-900">Conditional backtest from 2007Q4</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Given the actual unemployment path, the conditional forecast from 2007Q4 tracked the 2008–2009 crisis closely. Later backtests, in the zero-rate years, were weaker.</p>
+            <div class="text-sm font-semibold text-gray-900">Out-of-sample backtest from 2007Q4</div>
+            <p class="text-xs text-gray-600 leading-relaxed">Given the actual unemployment path, and with every equation estimated only on data up to 2007Q4, the chain beat a no-change forecast for all four variables in the 2008–2009 crisis. Its rate forecasts are weak in the zero-rate years after 2010.</p>
           </figcaption>
         </figure>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p3_scenarios.png" alt="The three scenarios" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">The three scenarios</div>
-            <p class="text-xs text-gray-600 leading-relaxed">In +5, GDP falls 4.6%, rates stay at zero for two years and inflation turns slightly negative. Unemployment rises for four quarters, stays at its peak for two and returns to the start by quarter 12.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">In +5, GDP shrinks 3% in a year, inflation turns slightly negative and the policy rate stays at the floor for seven quarters.</p>
           </figcaption>
         </figure>
       </section>
@@ -588,35 +593,38 @@
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">36-month loss, +0</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">$953M</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">$1,039M</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">36-month loss, +5</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">$993M</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">$984M</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
-            <div class="text-xs text-gray-500">Increase, +5</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">+4.3%</div>
+            <div class="text-xs text-gray-500">Change, +5</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">−5.2%</div>
           </div>
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">Problem and approach</h3>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">A <b>monthly roll-forward over 36 months</b> applies the Part 2 default and prepayment probabilities, the scheduled balance as EAD and the Part 1 LGD to every active loan, in dollars. State unemployment paths come from each state's sensitivity to national unemployment.</p>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">A <b>channel breakdown</b> separates the effect of state unemployment from the effect of inflation and rates. It shows that the whole loss increase comes through lower inflation and interest rates. State unemployment on its own slightly lowers losses, because the PD model learned the 2010–2018 trend.</p>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The tail of the loss distribution is simulated with <b>Gaussian, Clayton and Gumbel copulas</b>, with the Basel retail correlation and a stressed correlation of 0.16.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Every active loan is <b>rolled forward month by month for 36 months</b>. Each month it can stay, default or prepay (Part 2). A default loses EAD × LGD (Part 1). State unemployment follows each state's sensitivity to the national rate.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The tail of the loss is simulated with <b>Gaussian, Clayton and Gumbel copulas</b>, at the Basel retail correlation and at a stressed correlation of 0.16.</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+          <h3 class="text-sm font-semibold text-gray-900">What the channel test showed</h3>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Running +5 with one input at a time shows that <b>both channels lower the loss</b>: state unemployment by $10M and inflation and rates by $45M. The PD model learned the 2010–2018 trends, so a recession with low inflation looks safer to it. This is reported as a model limitation.</p>
         </div>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p3_defaults_losses.png" alt="Defaults and expected losses by scenario" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">Defaults and expected losses by scenario</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Monthly and cumulative default rates and the expected loss by quarter. The scenarios move losses only a little above the +0 path.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">The stressed paths stay below +0, so the shock reaches losses with the wrong sign.</p>
           </figcaption>
         </figure>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p3_copula_tails.png" alt="Probability that the 36-month loss exceeds x" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">Probability that the 36-month loss exceeds x</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Tail losses for each copula and scenario, with the Basel correlation (left) and the stressed correlation (right). The copula family and the correlation move the 99.9% loss by more than $1 billion, against about $70 million for the scenario.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">Left: Basel correlation. Right: stressed correlation. Clayton gives the heaviest tail and Gumbel the lightest. The copula and correlation choice moves the 99.9% loss by more than $1 billion.</p>
           </figcaption>
         </figure>
       </section>
@@ -633,8 +641,8 @@
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="bg-white border border-gray-200 rounded-xl p-4">
-            <div class="text-xs text-gray-500">Lowest capital ratio, +5</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">9.96%</div>
+            <div class="text-xs text-gray-500">Lowest capital ratio</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">10.3%</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">Minimum</div>
@@ -642,34 +650,34 @@
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">PD multiplier to 8%</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">1.33×</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">1.32×</div>
           </div>
           <div class="bg-white border border-gray-200 rounded-xl p-4">
             <div class="text-xs text-gray-500">Correlation multiplier to 8%</div>
-            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">1.46×</div>
+            <div class="text-xl font-semibold font-mono-num text-gray-900 mt-1">1.47×</div>
           </div>
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">Problem and approach</h3>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Capital uses <b>Basel II retail IRB</b> risk-weighted assets. Starting capital is 10.5% of the year-1 RWA under +0, and the post-stress capital ratio is checked against the 8% minimum each year.</p>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed"><b>Reverse stress testing</b> asks what it takes to break the minimum. It searches over three levers: the size of the unemployment shock, a PD multiplier and a correlation multiplier.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Capital uses <b>Basel II retail IRB</b> risk-weighted assets. Starting capital is 10.5% of RWA. Only the loss above +0 uses capital, and the ratio is checked against the 8% minimum each year.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed"><b>Reverse stress testing</b> turns the question around: what breaks the 8% minimum? It searches three levers: the unemployment shock, a PD multiplier and a correlation multiplier.</p>
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">Result</h3>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Capital stays above 8% in all scenarios. <b>No unemployment shock up to +20 pp breaks the minimum, but a 33% rise in default probabilities or a 46% rise in correlations would use the whole buffer.</b> The buffer is therefore thin against model error. The recommendation is to use the scenario results only with a management overlay on PD, and to report the copula and correlation range with every result.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Capital stays above 8% in every scenario. <b>No unemployment shock up to +20 pp breaks the minimum, but a 32% rise in PD or a 47% rise in correlation does.</b> In 2008–2010, US consumer charge-offs roughly doubled, so a 32% PD error is plausible. Recommendation: use the scenario results only with a PD overlay, and report the copula and correlation range with every result.</p>
         </div>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p3_capital_ratio.png" alt="Capital ratio over the stress horizon" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">Capital ratio over the stress horizon</div>
-            <p class="text-xs text-gray-600 leading-relaxed">The ratio dips in years 1 and 2 under +2 and +5 and stays well above the 8% minimum.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">All paths stay well above 8%. The ratio is higher under stress only because the model gives lower stressed losses.</p>
           </figcaption>
         </figure>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p3_reverse_stress.png" alt="Reverse stress search" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">Reverse stress search</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Left: the lowest capital ratio barely moves as the unemployment shock grows. Right: a PD multiplier of about 1.33 brings the ratio to 8%.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">Left: the capital ratio barely moves as the unemployment shock grows. Right: a PD multiplier of 1.32 brings the ratio to 8%.</p>
           </figcaption>
         </figure>
       </section>
@@ -704,27 +712,29 @@
         </div>
         <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
           <h3 class="text-sm font-semibold text-gray-900">Problem and approach</h3>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Part 4 reviews the four models (LGD, PD, macro model and stress engine) as a model risk function would, following <b>SR 11-7</b> (US Federal Reserve) and <b>Guideline E-23</b> (OSFI). It builds no new models.</p>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">Part 4 reviews the four models (LGD, PD, macro model, stress engine) as a model risk function would, under <b>SR 11-7</b> and <b>OSFI E-23</b>. It builds no new models.</p>
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-600 leading-relaxed">
-            <li>A model inventory with materiality and risk tiers.</li>
-            <li>13 reproducibility checks on the saved models, their contracts and the models used in Part 3. All pass.</li>
-            <li>A validation scorecard (green, amber, red) on conceptual soundness, discrimination, calibration, stability, benchmarking and sensitivity. The rules are written in the code before the results are read.</li>
-            <li>Backtesting over time, a monitoring framework with thresholds and actions, and a model risk register with 12 risks.</li>
+            <li>Model inventory with risk tiers, and 13 reproducibility checks (all pass).</li>
+            <li>Validation scorecard (green, amber, red), with the rules written in code before the results are read.</li>
+            <li>Backtesting, a monitoring framework with thresholds and actions, and a register of 12 risks.</li>
           </ul>
-          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The conclusion: the models perform well on what they were built for, but they are weak on what the stress test needs most, a response to the economy. Good discrimination and calibration are not enough for a stress test.</p>
+        </div>
+        <div class="bg-white border border-gray-200 rounded-xl p-5 space-y-2">
+          <h3 class="text-sm font-semibold text-gray-900">Conclusion</h3>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">The models do well what they were built for: PD AUC 0.76–0.79 every year, LGD dollar bias +0.3%, and every macro link with the expected sign. <b>But the PD model responds to the economy with the wrong sign, which is what a stress test needs most.</b> Good discrimination and calibration are not enough for a stress test.</p>
         </div>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p4_monitoring_status.png" alt="Current monitoring status" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">Current monitoring status</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Each monitored metric against its green, amber and red thresholds. The LGD population shift in 2017, the stress engine's dependence on the copula and its wrong-sign unemployment channel are flagged red.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">7 indicators green, 1 amber, 3 red. The red flags: the 2017 LGD population shift, the copula range and the wrong-sign unemployment channel.</p>
           </figcaption>
         </figure>
         <figure class="fig bg-white border border-gray-200 rounded-xl p-4 space-y-3">
           <img src="images/p4_pd_backtest.png" alt="PD backtesting by year" loading="lazy" class="w-full h-auto rounded" />
           <figcaption class="space-y-1">
             <div class="text-sm font-semibold text-gray-900">PD backtesting by year</div>
-            <p class="text-xs text-gray-600 leading-relaxed">Default AUC, observed-to-expected ratios and PSI by year against their thresholds.</p>
+            <p class="text-xs text-gray-600 leading-relaxed">Ranking is stable (AUC 0.76–0.79). The level drifts, which is why the model is recalibrated and monitored monthly.</p>
           </figcaption>
         </figure>
       </section>
